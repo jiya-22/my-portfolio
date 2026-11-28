@@ -19,6 +19,9 @@
 
 # production
 /build
+/dist
+/.turbo
+/.cache
 
 # misc
 .DS_Store
@@ -26,12 +29,14 @@
 
 # debug
 npm-debug.log*
+npm-*.log
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
