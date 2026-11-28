@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  Check, Code2, ExternalLink, FileText, GraduationCap,
+  Check, Code2, Download, ExternalLink, FileText, GraduationCap,
   Mail, Menu, Phone, Send, Sparkles, X,
 } from 'lucide-react'
 
@@ -95,7 +95,7 @@ function App() {
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
-        <a className="nav-resume" href="#resume">Résumé details <FileText size={14} /></a>
+        <a className="nav-resume" href="/resume.pdf" download="Jiya-Kumari-Resume.pdf">Download Resume <Download size={14} /></a>
         <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
@@ -107,7 +107,7 @@ function App() {
             <motion.p className="hero-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>I’m <strong>Jiya Kumari</strong> — a Computer Science student, full-stack developer, and AI/ML enthusiast turning complex ideas into useful products.</motion.p>
             <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35 }}>
               <a className="button button-primary" href="#projects">Explore my work <ArrowDownRight size={17} /></a>
-              <a className="button button-quiet" href="#resume"><FileText size={16} /> Résumé details</a>
+              <a className="button button-quiet" href="/resume.pdf" download="Jiya-Kumari-Resume.pdf"><Download size={16} /> Download Resume</a>
             </motion.div>
             <div className="social-row">
               <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Code2 size={17} /></a>
@@ -183,7 +183,8 @@ function App() {
 
         <section className="section-wrap section-pad resume-section" id="resume">
           <SectionLabel number="08" title="Résumé" />
-          <div className="resume-card"><div className="resume-icon"><FileText size={24} /></div><div className="resume-copy"><span className="project-kicker">ORIGINAL PDF NOT PROVIDED</span><h2>A closer look at my journey.</h2><p>The résumé PDF wasn’t included with the project files. I haven’t recreated it, so the original can be added here when available.</p></div><div className="resume-actions"><a className="button button-primary" href={`mailto:${profile.email}?subject=${encodeURIComponent('Request for résumé PDF')}`}><Mail size={15} /> Request résumé</a></div></div>
+          <div className="resume-card"><div className="resume-icon"><FileText size={24} /></div><div className="resume-copy"><span className="project-kicker">ONE PAGE · PDF</span><h2>A closer look at my journey.</h2><p>View the original résumé in your browser or download the PDF.</p></div><div className="resume-actions"><a className="button button-primary" href="/resume.pdf" target="_blank" rel="noreferrer"><FileText size={15} /> View Resume</a><a className="button button-quiet" href="/resume.pdf" download="Jiya-Kumari-Resume.pdf"><Download size={15} /> Download PDF</a></div></div>
+          <div className="resume-preview"><iframe src="/resume.pdf#view=FitH" title="Jiya Kumari résumé PDF preview" /></div>
         </section>
 
         <section className="contact-section" id="contact"><div className="contact-glow" /><div className="section-wrap contact-inner"><SectionLabel number="09" title="Let’s connect" /><div className="contact-grid"><div><h2>Have something<br />good in <span>mind?</span></h2><p>I’m always glad to connect about engineering, thoughtful products, or opportunities to learn and contribute.</p><div className="contact-links"><a href={`mailto:${profile.email}`}><Mail size={16} />{profile.email}<ArrowUpRight size={14} /></a><a href={`tel:${profile.phone.replaceAll(' ', '')}`}><Phone size={16} />{profile.phone}<ArrowUpRight size={14} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><span className="contact-linkedin">in</span>LinkedIn<ArrowUpRight size={14} /></a></div></div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><label>Your name<input name="name" required minLength={2} autoComplete="name" placeholder="Jane Doe" /></label><label>Email address<input name="email" type="email" required autoComplete="email" placeholder="jane@example.com" /></label></div><label>What’s on your mind?<textarea name="message" required minLength={10} rows={4} placeholder="Tell me a little about it…" /></label><div className="form-bottom"><span>{sent ? 'Your email app should open with your message.' : 'Opens your email app to send directly.'}</span><button className="button button-primary" type="submit">Send a message <Send size={14} /></button></div></form></div></div></section>
