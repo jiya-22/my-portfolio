@@ -3,9 +3,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness,
-  Check, Code2, Download, ExternalLink, FileText, GraduationCap,
-  Mail, Menu, Phone, Send, Sparkles, X,
+  ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness,
+  Boxes, BrainCircuit, Check, Code2, Database, Download, ExternalLink,
+  FileText, GraduationCap, Mail, Menu, Phone, Send, Server, Sparkles,
+  Workflow, X, type LucideIcon,
 } from 'lucide-react'
 
 const profile = {
@@ -16,33 +17,63 @@ const profile = {
   phone: '+91 9234173918',
 }
 
-const projects = [
+type PortfolioProject = {
+  name: string
+  type: string
+  description: string
+  impact: string
+  features: string[]
+  stack: string[]
+  repo: string
+  repoName: string
+  demo: string | null
+}
+
+const projects: PortfolioProject[] = [
   {
-    number: '01', name: 'Interview Intelligence Platform', type: 'FULL-STACK PRODUCT',
+    name: 'Interview Intelligence Platform', type: 'FULL-STACK PRODUCT',
     description: 'An interview-preparation platform to practice curated questions, explore companies, share interview experiences, and save useful content.',
     impact: 'Built with security and discovery at its core',
     features: ['JWT auth with httpOnly refresh cookies', 'Searchable, filterable & paginated APIs', 'Admin analytics with MongoDB aggregation', 'Cloudinary profile images & PDF resumes'],
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Cloudinary'],
     repo: 'https://github.com/jiya-22/interview-intelligence-platform',
-    visual: 'interview',
+    repoName: 'interview-intelligence-platform',
+    demo: null,
   },
   {
-    number: '02', name: 'SAIL-VRS Portal', type: 'INDUSTRIAL TRAINING · SAIL-CET',
+    name: 'SAIL-VRS Portal', type: 'INDUSTRIAL TRAINING · SAIL-CET',
     description: 'A centralized employee Voluntary Retirement Scheme portal built to digitize retirement applications and replace manual administrative workflows.',
     impact: 'Digitizing complex employee retirement workflows',
     features: ['Eligibility & ACP verification', 'Compensation using Formulas A and B', 'Role-based Employee and Admin access', 'FCFS processing & status tracking'],
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MySQL'],
     repo: 'https://github.com/jiya-22/sail-vrs-portal',
-    visual: 'sail',
+    repoName: 'sail-vrs-portal',
+    demo: null,
   },
 ]
 
-const skillGroups = [
-  { title: 'Programming languages', icon: Code2, items: ['C', 'C++', 'Java', 'Python', 'TypeScript', 'JavaScript'] },
-  { title: 'Core computer science', icon: Sparkles, items: ['Data Structures & Algorithms (C++)', 'Object-Oriented Programming', 'DBMS'] },
-  { title: 'Web development', icon: Code2, items: ['React', 'HTML', 'CSS', 'Backend Development'] },
-  { title: 'Databases & tools', icon: BriefcaseBusiness, items: ['SQL', 'Git', 'GitHub', 'Electron'] },
-  { title: 'AI / machine learning', icon: Sparkles, items: ['Supervised Learning', 'PyTorch', 'TensorFlow', 'FastAPI', 'Ollama'] },
+type SkillItem = { name: string; logo?: string; conceptIcon?: LucideIcon }
+
+const skillGroups: { title: string; icon: LucideIcon; items: SkillItem[] }[] = [
+  { title: 'Programming languages', icon: Code2, items: [
+    { name: 'C', logo: 'c' }, { name: 'C++', logo: 'cplusplus' }, { name: 'Java', logo: 'java' },
+    { name: 'Python', logo: 'python' }, { name: 'TypeScript', logo: 'typescript' }, { name: 'JavaScript', logo: 'javascript' },
+  ] },
+  { title: 'Core computer science', icon: Sparkles, items: [
+    { name: 'Data Structures & Algorithms (C++)', conceptIcon: Workflow },
+    { name: 'Object-Oriented Programming', conceptIcon: Boxes }, { name: 'DBMS', conceptIcon: Database },
+  ] },
+  { title: 'Web development', icon: Code2, items: [
+    { name: 'React', logo: 'react' }, { name: 'HTML', logo: 'html5' }, { name: 'CSS', logo: 'css3' },
+    { name: 'Backend Development', conceptIcon: Server },
+  ] },
+  { title: 'Databases & tools', icon: BriefcaseBusiness, items: [
+    { name: 'SQL', conceptIcon: Database }, { name: 'Git', logo: 'git' }, { name: 'GitHub', logo: 'github' }, { name: 'Electron', logo: 'electron' },
+  ] },
+  { title: 'AI / machine learning', icon: Sparkles, items: [
+    { name: 'Supervised Learning', conceptIcon: BrainCircuit }, { name: 'PyTorch', logo: 'pytorch' },
+    { name: 'TensorFlow', logo: 'tensorflow' }, { name: 'FastAPI', logo: 'fastapi' }, { name: 'Ollama', logo: 'ollama' },
+  ] },
 ]
 
 const milestones = [
@@ -67,6 +98,7 @@ function App() {
   const [repos, setRepos] = useState<Repo[]>(featuredRepositories)
   const [repoStatus, setRepoStatus] = useState<'loading' | 'ready'>('loading')
   const [sent, setSent] = useState(false)
+  const [comingSoon, setComingSoon] = useState<string | null>(null)
 
   useEffect(() => {
     fetch('https://api.github.com/users/jiya-22/repos?sort=updated&per_page=100')
@@ -105,30 +137,19 @@ function App() {
             <motion.div className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}><span className="status-dot" /> COMPUTER SCIENCE · MAIT DELHI</motion.div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .08 }}>Building thoughtful<br />digital <span>experiences.</span></motion.h1>
             <motion.p className="hero-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>I’m <strong>Jiya Kumari</strong> — a Computer Science student, full-stack developer, and AI/ML enthusiast turning complex ideas into useful products.</motion.p>
-            <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35 }}>
-              <a className="button button-primary" href="#projects">Explore my work <ArrowDownRight size={17} /></a>
-              <a className="button button-quiet" href="/resume.pdf" download="Jiya-Kumari-Resume.pdf"><Download size={16} /> Download Resume</a>
-            </motion.div>
             <div className="social-row">
-              <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Code2 size={17} /></a>
-              <a className="linkedin-mark" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
-              <a className="leetcode-mark" href={profile.leetcode} target="_blank" rel="noreferrer" aria-label="LeetCode">LC</a>
-              <span className="social-divider" />
-              <a className="email-link" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={13} /></a>
+              <a className="social-link social-link--github" href={profile.github} target="_blank" rel="noreferrer">
+                <span className="social-icon" aria-hidden="true" /><span>GitHub</span><ArrowUpRight className="social-link-arrow" size={13} aria-hidden="true" />
+              </a>
+              <a className="social-link social-link--linkedin" href={profile.linkedin} target="_blank" rel="noreferrer">
+                <span className="social-icon" aria-hidden="true" /><span>LinkedIn</span><ArrowUpRight className="social-link-arrow" size={13} aria-hidden="true" />
+              </a>
+              <a className="social-link social-link--leetcode" href={profile.leetcode} target="_blank" rel="noreferrer">
+                <span className="social-icon" aria-hidden="true" /><span>LeetCode</span><ArrowUpRight className="social-link-arrow" size={13} aria-hidden="true" />
+              </a>
             </div>
+            <a className="email-link social-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={13} /></a>
           </div>
-          <motion.div className="hero-art" initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .8, delay: .15 }}>
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="hero-glow" />
-            <div className="code-window">
-              <div className="window-bar"><div className="window-dots"><i /><i /><i /></div><span>jiya.tsx</span><span className="window-lock">⌘</span></div>
-              <div className="code-content"><span className="code-muted">01</span><span><b>const</b> developer = {'{'}</span><span className="code-muted">02</span><span className="indent">name: <em>&apos;Jiya Kumari&apos;</em>,</span><span className="code-muted">03</span><span className="indent">focus: [</span><span className="code-muted">04</span><span className="indent2"><em>&apos;Full-stack&apos;</em>,</span><span className="code-muted">05</span><span className="indent2"><em>&apos;AI / ML&apos;</em>,</span><span className="code-muted">06</span><span className="indent2"><em>&apos;Problem solving&apos;</em></span><span className="code-muted">07</span><span className="indent">],</span><span className="code-muted">08</span><span className="indent">building: <b className="code-bool">true</b></span><span className="code-muted">09</span><span>{'}'};<i className="cursor" /></span></div>
-              <div className="code-footer"><span><span className="live-dot" /> BUILDING WITH INTENTION</span><span>DELHI, IN</span></div>
-            </div>
-            <div className="float-chip chip-top"><span className="chip-icon purple">✳</span><span><b>8.85 / 10</b><small>CGPA at MAIT</small></span></div>
-            <div className="float-chip chip-bottom"><span className="chip-icon blue">⌘</span><span><b>250+ solved</b><small>LeetCode problems</small></span></div>
-            <div className="art-caption">CODE WITH PURPOSE <span>✦</span></div>
-          </motion.div>
           <a className="scroll-hint" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
         </section>
 
@@ -137,21 +158,28 @@ function App() {
         <section className="section-wrap section-pad about-section" id="about">
           <SectionLabel number="01" title="A little about me" />
           <div className="about-grid"><h2>Curiosity first.<br /><span>Engineering always.</span></h2><div className="about-copy"><p>I’m pursuing a B.Tech in Computer Science and Technology at <strong>Maharaja Agrasen Institute of Technology (MAIT), Delhi</strong>. I enjoy working across the stack—from designing clear interfaces to building reliable back-end systems.</p><p>My projects include an interview-preparation platform and an employee VRS portal developed during industrial training at SAIL-CET, Ranchi. I’m also exploring machine learning and sharpening my problem-solving skills through coding contests.</p><a className="text-link" href="#experience">More about my journey <ArrowRight size={15} /></a></div></div>
-          <div className="stat-strip"><div><span>02</span><small>Featured projects</small></div><div><span>8.85</span><small>Current CGPA / 10</small></div><div><span>250<span className="plus">+</span></span><small>LeetCode problems</small></div><div><span>2024</span><small>Started at MAIT</small></div></div>
+          <div className="stat-strip"><div><span>8.85</span><small>Current CGPA / 10</small></div><div><span>250<span className="plus">+</span></span><small>LeetCode problems</small></div><div><span>2024</span><small>Started at MAIT</small></div></div>
         </section>
 
         <section className="section-wrap section-pad skills-section" id="skills">
           <SectionLabel number="02" title="The toolkit" />
           <div className="section-heading-row"><h2>Tools I use to<br /><span>make things work.</span></h2><p>Technologies and concepts I’ve worked with across coursework, projects, and hands-on experience.</p></div>
-          <div className="skills-grid">{skillGroups.map(({ title, icon: Icon, items }, i) => <motion.article className="skill-card" key={title} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: i * .06 }}><div className="skill-card-head"><span className="skill-icon"><Icon size={17} /></span><span className="skill-index">0{i + 1}</span></div><h3>{title}</h3><div className="skill-tags">{items.map((item) => <span key={item}>{item}</span>)}</div></motion.article>)}</div>
+          <div className="skills-grid">{skillGroups.map(({ title, icon: Icon, items }, i) => <motion.article className="skill-card" key={title} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: i * .06 }}><div className="skill-card-head"><span className="skill-icon"><Icon size={17} /></span><span className="skill-index">0{i + 1}</span></div><h3>{title}</h3><div className="skill-tags">{items.map((item) => { const ConceptIcon = item.conceptIcon; return <span className="skill-tag" key={item.name}>{item.logo ? <i className={`skill-logo skill-logo--${item.logo}`} style={{ backgroundImage: `url(/skills/${item.logo}.svg)` }} aria-hidden="true" /> : ConceptIcon ? <ConceptIcon className="skill-concept-icon" size={14} aria-hidden="true" /> : null}{item.name}</span> })}</div></motion.article>)}</div>
         </section>
 
         <section className="section-wrap section-pad projects-section" id="projects">
           <SectionLabel number="03" title="Selected work" />
-          <div className="section-heading-row"><h2>Ideas made<br /><span>into real things.</span></h2><p>End-to-end projects built to solve practical problems, with a focus on thoughtful workflows and dependable foundations.</p></div>
-          <div className="project-list">{projects.map((project) => <motion.article className="project-card" key={project.number} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .5 }}>
-            <div className={`project-visual ${project.visual}`}><div className="visual-glow" />{project.visual === 'interview' ? <InterviewVisual /> : <SailVisual />}<span className="visual-number">{project.number}</span><span className="visual-type">{project.type}</span></div>
-            <div className="project-detail"><div className="project-title-row"><div><span className="project-kicker">{project.type}</span><h3>{project.name}</h3></div><a className="round-arrow" href={project.repo} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} GitHub repository`}><ArrowUpRight size={19} /></a></div><p>{project.description}</p><div className="project-subhead">HIGHLIGHTS</div><ul className="feature-list">{project.features.map((feature) => <li key={feature}><Check size={14} />{feature}</li>)}</ul><div className="project-bottom"><div className="stack-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div><a className="repo-link" href={project.repo} target="_blank" rel="noreferrer"><Code2 size={15} /> Source code <ExternalLink size={12} /></a></div></div>
+          <div className="section-heading-row projects-heading"><h2>Ideas made<br /><span>into real things.</span></h2></div>
+          <div className="project-list">{projects.map((project) => <motion.article className="project-card" key={project.name} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .5 }}>
+            <div className="project-detail">
+              <span className="project-kicker">{project.type}</span>
+              <div className="project-title-row"><h3>{project.name}</h3>{project.demo ? <a className="round-arrow" href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`}><ArrowUpRight size={19} /></a> : <div className="project-arrow-wrap"><button className="round-arrow" type="button" aria-label={`${project.name} deployment coming soon`} aria-expanded={comingSoon === project.name} onClick={() => setComingSoon(comingSoon === project.name ? null : project.name)}><ArrowUpRight size={19} /></button>{comingSoon === project.name && <motion.span className="coming-soon-note" role="status" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>Deployment coming soon!</motion.span>}</div>}</div>
+              <span className="project-demo-status">DEMO · COMING SOON</span>
+              <p>{project.description}</p>
+              <div className="project-subhead">HIGHLIGHTS</div>
+              <ul className="feature-list">{project.features.map((feature) => <li key={feature}><Check size={14} />{feature}</li>)}</ul>
+              <div className="project-bottom"><div className="stack-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div><a className="repo-link" href={project.repo} target="_blank" rel="noreferrer"><Code2 size={15} /> {project.repoName} <ExternalLink size={12} /></a></div>
+            </div>
           </motion.article>)}</div>
         </section>
 
@@ -166,7 +194,8 @@ function App() {
           <SectionLabel number="05" title="Experience" />
           <div className="timeline">
             <article className="timeline-item"><div className="timeline-date">JUN 2026 — JUL 2026</div><div className="timeline-marker"><span /></div><div className="timeline-content"><div className="timeline-type">INDUSTRIAL TRAINING</div><h3>Summer Intern <span>· SAIL</span></h3><p className="timeline-org">Steel Authority of India Limited · SAIL-CET, Ranchi</p><p>Worked on a full-stack employee Voluntary Retirement Scheme portal. Contributed to role-based access, document verification, employee eligibility and ACP checks, compensation calculations, and application status tracking.</p><a className="text-link" href="https://github.com/jiya-22/sail-vrs-portal" target="_blank" rel="noreferrer">Explore the project <ArrowUpRight size={14} /></a></div></article>
-            <article className="timeline-item"><div className="timeline-date">MAIT · CAMPUS</div><div className="timeline-marker"><span /></div><div className="timeline-content"><div className="timeline-type">TECHNICAL EXPERIENCE</div><h3>IETE Society <span>· TechXtract</span></h3><p className="timeline-org">Graphic Designing Department</p><p>Contributed to finance coordination, technical event execution, and Vision IAS volunteering initiatives; collaborated with teams on event operations.</p></div></article>
+            <article className="timeline-item leadership"><div className="timeline-date">SEP 2024 – PRESENT</div><div className="timeline-marker"><span /></div><div className="timeline-content"><div className="timeline-type">GRAPHICS LEADERSHIP</div><h3>Graphics Head</h3><p className="timeline-org">IETE Society, MAIT</p><p>Leading graphics-related activities and design work. Contributing to the visual identity and creative requirements of the society. Coordinating graphics-related tasks and supporting society initiatives.</p></div></article>
+            <article className="timeline-item leadership"><div className="timeline-date">2025 – PRESENT</div><div className="timeline-marker"><span /></div><div className="timeline-content"><div className="timeline-type">GRAPHICS TEAM COORDINATION</div><h3>Graphics Team Coordinator</h3><p className="timeline-org">TechXtract, MAIT</p><p>Working as part of the graphics team. Coordinating graphics-related activities and design tasks. Contributing to visual content and creative requirements. Collaborating with team members to deliver graphics for TechXtract initiatives.</p></div></article>
           </div>
         </section>
 
@@ -197,14 +226,6 @@ function App() {
 
 function SectionLabel({ number, title }: { number: string; title: string }) {
   return <div className="section-label"><span>{number}</span><span className="label-line" /><span>{title}</span></div>
-}
-
-function InterviewVisual() {
-  return <div className="dashboard-mock"><div className="mock-sidebar"><i /><i /><i /><i /></div><div className="mock-main"><div className="mock-heading"><b>Interview preparation</b><span>✳</span></div><div className="mock-sub">Practice, explore, and share.</div><div className="mock-stats"><div><small>DISCOVER</small><b>Questions</b></div><div><small>EXPLORE</small><b>Companies</b></div><div><small>CONNECT</small><b>Stories</b></div></div><div className="mock-list"><span><i /> Curated questions <b>Browse</b></span><span><i /> Company interviews <b>Explore</b></span><span><i /> Saved content <b>Review</b></span></div></div></div>
-}
-
-function SailVisual() {
-  return <div className="sail-mock"><div className="sail-top"><span className="sail-emblem">S</span><span>SAIL <small>VRS PORTAL</small></span><span className="admin-pill">EMPLOYEE PORTAL</span></div><div className="sail-welcome">Voluntary Retirement Scheme <span>Application dashboard</span></div><div className="sail-progress"><div><small>APPLICATION STATUS</small><b>In review</b></div><div className="progress-track"><i /></div><div className="sail-steps"><span className="done">✓<small>Submitted</small></span><span className="active">2<small>Verification</small></span><span>3<small>Decision</small></span></div></div></div>
 }
 
 export default App
