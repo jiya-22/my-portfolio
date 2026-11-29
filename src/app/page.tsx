@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Boxes, BrainCircuit, Check, Code2, Database, Download, ExternalLink,
-  FileText, GraduationCap, Mail, Menu, Send, Server, Sparkles,
+  FileText, GraduationCap, Mail, Menu, Moon, Send, Server, Sparkles, Sun,
   Workflow, X, type LucideIcon,
 } from 'lucide-react'
 
@@ -100,6 +100,19 @@ function App() {
   const [comingSoon, setComingSoon] = useState<string | null>(null)
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem('portfolio-theme')
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme
+    }
+  }, [])
+
+  function toggleTheme() {
+    const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+    document.documentElement.dataset.theme = nextTheme
+    window.localStorage.setItem('portfolio-theme', nextTheme)
+  }
+
+  useEffect(() => {
     fetch('https://api.github.com/users/jiya-22/repos?sort=updated&per_page=100')
       .then((response) => { if (!response.ok) throw new Error('GitHub API unavailable'); return response.json() as Promise<Repo[]> })
       .then((data) => {
@@ -126,6 +139,10 @@ function App() {
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           {navItems.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
+        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label="Toggle light and dark color theme" title="Toggle light and dark color theme">
+          <Sun className="theme-icon--sun" size={17} aria-hidden="true" />
+          <Moon className="theme-icon--moon" size={17} aria-hidden="true" />
+        </button>
         <a className="nav-resume" href="/resume.pdf" download="Jiya-Kumari-Resume.pdf">Download Resume <Download size={14} /></a>
         <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
