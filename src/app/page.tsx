@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness,
   Boxes, BrainCircuit, Check, Code2, Database, Download, ExternalLink,
-  FileText, GraduationCap, Mail, Menu, Phone, Send, Server, Sparkles,
+  FileText, GraduationCap, Mail, Menu, Send, Server, Sparkles,
   Workflow, X, type LucideIcon,
 } from 'lucide-react'
 
@@ -14,7 +14,6 @@ const profile = {
   linkedin: 'https://www.linkedin.com/in/-92341000ji/',
   leetcode: 'https://leetcode.com/u/jiya22/',
   email: 'jiya220205@gmail.com',
-  phone: '+91 9234173918',
 }
 
 type PortfolioProject = {
@@ -216,7 +215,7 @@ function App() {
           <div className="resume-preview"><iframe src="/resume.pdf#view=FitH" title="Jiya Kumari résumé PDF preview" /></div>
         </section>
 
-        <section className="contact-section" id="contact"><div className="contact-glow" /><div className="section-wrap contact-inner"><SectionLabel number="09" title="Let’s connect" /><div className="contact-grid"><div><h2>Have something<br />good in <span>mind?</span></h2><p>I’m always glad to connect about engineering, thoughtful products, or opportunities to learn and contribute.</p><div className="contact-links"><a href={`mailto:${profile.email}`}><Mail size={16} />{profile.email}<ArrowUpRight size={14} /></a><a href={`tel:${profile.phone.replaceAll(' ', '')}`}><Phone size={16} />{profile.phone}<ArrowUpRight size={14} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><span className="contact-linkedin">in</span>LinkedIn<ArrowUpRight size={14} /></a></div></div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><label>Your name<input name="name" required minLength={2} autoComplete="name" placeholder="Jane Doe" /></label><label>Email address<input name="email" type="email" required autoComplete="email" placeholder="jane@example.com" /></label></div><label>What’s on your mind?<textarea name="message" required minLength={10} rows={4} placeholder="Tell me a little about it…" /></label><div className="form-bottom"><span>{sent ? 'Your email app should open with your message.' : 'Opens your email app to send directly.'}</span><button className="button button-primary" type="submit">Send a message <Send size={14} /></button></div></form></div></div></section>
+        <section className="contact-section" id="contact"><div className="contact-glow" /><div className="section-wrap contact-inner"><SectionLabel number="09" title="Let’s connect" /><div className="contact-grid"><div><h2>Have something<br />good in <span>mind?</span></h2><p>I’m always glad to connect about engineering, thoughtful products, or opportunities to learn and contribute.</p><div className="contact-links"><a href={`mailto:${profile.email}`}><Mail size={16} />{profile.email}<ArrowUpRight size={14} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><span className="contact-linkedin">in</span>LinkedIn<ArrowUpRight size={14} /></a></div></div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><label>Your name<input name="name" required minLength={2} autoComplete="name" placeholder="Jane Doe" /></label><label>Email address<input name="email" type="email" required autoComplete="email" placeholder="jane@example.com" /></label></div><label>What’s on your mind?<textarea name="message" required minLength={10} rows={4} placeholder="Tell me a little about it…" /></label><div className="form-bottom"><span>{sent ? 'Your email app should open with your message.' : 'Opens your email app to send directly.'}</span><button className="button button-primary" type="submit">Send a message <Send size={14} /></button></div></form></div></div></section>
       </main>
 
       <footer className="site-footer"><div className="section-wrap footer-inner"><a href="#home" className="wordmark">JK<span>.</span></a><span>Designed & built with care by Jiya Kumari</span><a href="#home" className="back-top">BACK TO TOP <ArrowUpRight size={13} /></a></div></footer>
